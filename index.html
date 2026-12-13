@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaysBefore — Календарь настроения</title>
+    <link rel="icon" href="kitik.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <h1 id="main-title">С каждым днем все ближе к встрече</h1>
+            <button id="themeBtn" type="button" class="btn-big">Черно-розовая тема</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>DaysBefore</h2>
+            <p><strong>календарь настроения для пар на расстоянии</strong></p>
+            <p>Синхронизация эмоций — возможность видеть динамику настроений друг друга</p>
+        </section>
+
+        <!-- Счётчик дней до встречи -->
+        <section class="card">
+            <h2>До нашей встречи осталось</h2>
+            <div class="date-row">
+                <label for="dateInput">Выбери дату встречи:</label>
+                <input type="date" id="dateInput">
+            </div>
+            <div id="daysResult" class="days-box">Выбери дату выше 💕</div>
+        </section>
+
+        <!-- Интерактивный календарь и шкала процентов -->
+        <section class="card">
+            <h2>Календарь настроения</h2>
+
+            <div class="mood-bar" role="group" aria-label="Выбор настроения">
+                <span>Настроение для клика:</span>
+                <button type="button" class="mood-btn active" data-mood="happy">🥰 Отлично</button>
+                <button type="button" class="mood-btn" data-mood="calm">😊 Нормально</button>
+                <button type="button" class="mood-btn" data-mood="sad">🥺 Скучаю</button>
+                <button type="button" class="mood-btn" data-mood="tired">😴 Нет сил</button>
+                <button type="button" class="mood-btn" data-mood="clear">❌ Стереть</button>
+            </div>
+
+            <div class="two-columns">
+                <!-- Левая часть: сам календарь -->
+                <div class="calendar-box">
+                    <div class="month-nav">
+                        <button type="button" id="prevBtn" aria-label="Предыдущий месяц">◀</button>
+                        <h3 id="monthTitle">Месяц Год</h3>
+                        <button type="button" id="nextBtn" aria-label="Следующий месяц">▶</button>
+                    </div>
+                    <div class="week-days">
+                        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                    </div>
+                    <div id="daysGrid" class="days-grid"></div>
+                </div>
+
+                <!-- Правая часть: калькулятор процентов -->
+                <aside class="stats-box">
+                    <h3>Статистика за месяц</h3>
+                    <p id="totalDaysText" class="small-text">Отмечено дней: 0</p>
+                    <div id="statsList"></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Зачем вести дневник настроения?</h2>
+            <ul>
+                <li>Каждый день мы сталкиваемся с множеством событий, которые влияют на наше состояние</li>
+                <li>Регулярные записи помогают вовремя обратить внимание на усталость</li>
+                <li>На расстоянии бывает сложно сохранить связь, трекер позволяет увидеть эмоциональное состояние
+                    партнера и своевременно поддержать</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p style="text-align: center;"><a href="https://github.com/ksenya513" target="_blank">Мой github</a></p>
+    </footer>
+
+    <!-- Кнопка наверх и контейнер уведомлений -->
+    <button id="topBtn" type="button" hidden aria-label="Наверх">↑ Наверх</button>
+    <div id="alertBox" class="alert-box" aria-live="polite"></div>
+</body>
+
+</html>
